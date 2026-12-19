@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="gu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16734a">
+  <title>My Dairy</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="brand">🥛 My Dairy</div><div class="sub" id="roleLine">દૂધ વ્યવસ્થાપન</div></div>
+    <div class="top-actions"><button id="langBtn" class="ghost">English</button><button id="logoutBtn" class="ghost hidden">Logout</button></div>
+  </header>
+
+  <main>
+    <section id="loginView" class="panel login-panel">
+      <h1 data-i18n="welcome">My Dairy માં આપનું સ્વાગત છે</h1>
+      <p class="muted" data-i18n="loginHint">ડેમો લોગિનથી શરૂઆત કરો</p>
+      <label data-i18n="username">યુઝર</label>
+      <select id="loginUser">
+        <option value="admin">Admin</option>
+        <option value="emp1">Employee 1</option>
+        <option value="emp2">Employee 2</option>
+      </select>
+      <label data-i18n="pin">PIN</label>
+      <input id="loginPin" type="password" inputmode="numeric" placeholder="PIN">
+      <button id="loginBtn" class="primary full" data-i18n="login">લોગિન</button>
+      <p class="tiny muted">Demo only: Admin 1234 · Employee 1 1111 · Employee 2 2222</p>
+      <p class="warning" data-i18n="demoWarning">આ ટેસ્ટ વર્ઝન છે. વાસ્તવિક ઉપયોગ પહેલાં સુરક્ષિત Firebase Login જરૂરી છે.</p>
+    </section>
+
+    <section id="appView" class="hidden">
+      <nav class="tabs">
+        <button class="tab active" data-tab="dashboard" data-i18n="dashboard">ડેશબોર્ડ</button>
+        <button class="tab" data-tab="entry" data-i18n="milkEntry">દૂધ એન્ટ્રી</button>
+        <button class="tab" data-tab="customers" data-i18n="customers">ગ્રાહકો</button>
+        <button class="tab admin-only" data-tab="billing" data-i18n="billing">બિલિંગ</button>
+      </nav>
+
+      <section id="dashboard" class="tabpage">
+        <div class="page-head"><div><h1 data-i18n="todaySummary">આજનો હિસાબ</h1><p class="muted" id="todayLabel"></p></div><span class="pill" id="syncStatus">Offline data</span></div>
+        <div class="stats">
+          <article class="stat"><span data-i18n="cowMilk">ગાયનું દૂધ</span><strong id="cowTotal">0.0 L</strong></article>
+          <article class="stat"><span data-i18n="buffaloMilk">ભેંસનું દૂધ</span><strong id="buffaloTotal">0.0 L</strong></article>
+          <article class="stat"><span data-i18n="totalCustomers">ગ્રાહકો</span><strong id="customerTotal">0</strong></article>
+        </div>
+        <div class="panel"><h2 data-i18n="todayDeliveries">આજની ડિલિવરી</h2><div id="todayList" class="list"></div></div>
+      </section>
+
+      <section id="entry" class="tabpage hidden">
+        <div class="panel">
+          <h1 data-i18n="addDelivery">ડિલિવરી એન્ટ્રી ઉમેરો</h1>
+          <label data-i18n="date">તારીખ</label><input id="entryDate" type="date">
+          <label data-i18n="customer">ગ્રાહક</label><select id="entryCustomer"></select>
+          <div class="two">
+            <div><label data-i18n="cowLitres">ગાય (લિટર)</label><input id="cowQty" type="number" min="0" step="0.25" value="0"></div>
+            <div><label data-i18n="buffaloLitres">ભેંસ (લિટર)</label><input id="buffaloQty" type="number" min="0" step="0.25" value="0"></div>
+          </div>
+          <label data-i18n="notes">નોંધ</label><input id="entryNotes" type="text" placeholder="Optional">
+          <button id="saveEntryBtn" class="primary full" data-i18n="saveEntry">એન્ટ્રી સેવ કરો</button>
+        </div>
+      </section>
+
+      <section id="customers" class="tabpage hidden">
+        <div class="page-head"><h1 data-i18n="customers">ગ્રાહકો</h1><button id="addCustomerToggle" class="primary admin-only" data-i18n="addCustomer">+ ગ્રાહક ઉમેરો</button></div>
+        <div id="customerForm" class="panel hidden admin-only">
+          <h2 data-i18n="newCustomer">નવો ગ્રાહક</h2>
+          <label data-i18n="customerName">નામ</label><input id="custName">
+          <label data-i18n="phone">મોબાઇલ નંબર</label><input id="custPhone" inputmode="tel">
+          <div class="two">
+            <div><label data-i18n="cowRate">ગાયનો ભાવ / લિટર</label><input id="cowRate" type="number" min="0" value="0"></div>
+            <div><label data-i18n="buffaloRate">ભેંસનો ભાવ / લિટર</label><input id="buffaloRate" type="number" min="0" value="0"></div>
+          </div>
+          <label data-i18n="assignTo">કર્મચારીને ફાળવો</label>
+          <select id="assignedTo"><option value="">Unassigned</option><option value="emp1">Employee 1</option><option value="emp2">Employee 2</option></select>
+          <div class="two"><button id="saveCustomerBtn" class="primary" data-i18n="save">સેવ</button><button id="cancelCustomerBtn" class="secondary" data-i18n="cancel">રદ કરો</button></div>
+        </div>
+        <div id="customerList" class="list"></div>
+      </section>
+
+      <section id="billing" class="tabpage hidden">
+        <div class="panel">
+          <h1 data-i18n="monthlyBilling">માસિક બિલ</h1>
+          <label data-i18n="month">મહિનો</label><input id="billMonth" type="month">
+          <button id="makeBillBtn" class="primary full" data-i18n="calculate">હિસાબ જુઓ</button>
+        </div>
+        <div id="billResults" class="list"></div>
+      </section>
+    </section>
+  </main>
+  <footer>My Dairy · Starter build</footer>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "my-dairy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My Dairy offline-first starter app",
+  "scripts": {
+    "start": "npx http-server www -p 8080",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "http-server": "^14.1.1"
+  }
+}

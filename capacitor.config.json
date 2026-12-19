@@ -1,0 +1,6 @@
+{
+  "appId": "in.mydairy.app",
+  "appName": "My Dairy",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
