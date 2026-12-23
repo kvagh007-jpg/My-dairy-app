@@ -91,6 +91,40 @@
     </section>
   </main>
   <footer>My Dairy · Starter build</footer>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  import {
+    getFirestore,
+    collection,
+    doc,
+    getDocs,
+    addDoc,
+    setDoc,
+    updateDoc,
+    deleteDoc,
+    onSnapshot
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyABgh9b8oBKMy9FAcNA60ptPoYn9EJlSBI",
+    authDomain: "my-dairy-bbc1b.firebaseapp.com",
+    projectId: "my-dairy-bbc1b",
+    storageBucket: "my-dairy-bbc1b.firebasestorage.app",
+    messagingSenderId: "161804411217",
+    appId: "1:161804411217:web:ec88e14cae19f0662e7370",
+    measurementId: "G-WTBN9NNEV6"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const db = getFirestore(app);
+
+  // app.js mathi Firestore vaparva mate
+  window.firebaseDB = db;
+  window.firestoreFns = { collection, doc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot };
+  console.log("Firebase & Firestore connected!");
+</script>
   <script src="./app.js"></script>
 </body>
 </html>
