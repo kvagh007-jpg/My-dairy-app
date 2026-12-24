@@ -27,18 +27,55 @@ function applyLang(){
   renderAll();
 }
 
-function login(){
-  const id=$("loginUser").value,pin=$("loginPin").value;
-  if(users[id].pin!==pin){alert("Incorrect PIN");return;}
-  user={id,...users[id]};
-  $("loginView").classList.add("hidden");
-  $("appView").classList.remove("hidden");
-  $("logoutBtn").classList.remove("hidden");
-  $("roleLine").textContent=user.name+" · "+(user.role==="admin"?t("admin"):t("employee"));
-  document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",user.role!=="admin"));
-  $("entryDate").value=today;
-  $("billMonth").value=today.slice(0,7);
-  renderAll();
+async function login(){
+  const email=$("loginEmail").value.trim();
+  const password=$("loginPin").value;
+
+  if(!email || !password){
+    alert("Email અને Password દાખલ કરો");
+    return;
+  }
+
+  try{
+    const result = await window.authFns.signInWithEmailAndPassword(
+      window.firebaseAuth,
+      email,
+      password
+    );
+
+    const authUser = result.user;
+
+    if(authUser.uid !== "nXlZjOsMPHTHIgtmBjlW5jDmXcl1"){
+      await window.authFns.signOut(window.firebaseAuth);
+      alert("આ Admin એકાઉન્ટ નથી.");
+      return;
+    }
+
+    user = {
+      id:"admin",
+      uid:authUser.uid,
+      role:"admin",
+      name:"Admin"
+    };
+
+    $("loginView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    $("logoutBtn").classList.remove("hidden");
+
+    $("roleLine").textContent = user.name+" · "+t("admin");
+
+    document.querySelectorAll(".admin-only").forEach(el=>{
+      el.classList.remove("hidden");
+    });
+
+    $("entryDate").value=today;
+    $("billMonth").value=today.slice(0,7);
+
+    renderAll();
+
+  }catch(error){
+    alert("Login Failed: "+error.message);
+  }
 }
 
 function logout(){
