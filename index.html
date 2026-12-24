@@ -26,7 +26,6 @@
       <label data-i18n="pin">PIN</label>
       <input id="loginPin" type="password" inputmode="numeric" placeholder="PIN">
       <button id="loginBtn" class="primary full" data-i18n="login">લોગિન</button>
-      <p class="tiny muted">Demo only: Admin 1234 · Employee 1 1111 · Employee 2 2222</p>
       <p class="warning" data-i18n="demoWarning">આ ટેસ્ટ વર્ઝન છે. વાસ્તવિક ઉપયોગ પહેલાં સુરક્ષિત Firebase Login જરૂરી છે.</p>
     </section>
 
@@ -92,6 +91,11 @@
   <footer>My Dairy · Starter build</footer>
   <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
   import {
     getFirestore,
@@ -118,6 +122,13 @@
   const app = initializeApp(firebaseConfig);
   const analytics = getAnalytics(app);
   const db = getFirestore(app);
+    const auth = getAuth(app);
+
+window.firebaseAuth = auth;
+window.authFns = {
+  signInWithEmailAndPassword,
+  signOut
+};
 
   // app.js mathi Firestore vaparva mate
   window.firebaseDB = db;
