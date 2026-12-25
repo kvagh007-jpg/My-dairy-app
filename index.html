@@ -15,19 +15,38 @@
   </header>
 
   <main>
-    <section id="loginView" class="panel login-panel">
-      <h1 data-i18n="welcome">My Dairy માં આપનું સ્વાગત છે</h1>
-      <p class="muted" data-i18n="loginHint">ડેમો લોગિનથી શરૂઆત કરો</p>
-      <label data-i18n="username">યુઝર</label>
-      <label>Email Address</label>
-<input id="loginEmail" type="email" placeholder="તમારું Email" required>
-<label>Password</label>
-<input id="loginPin" type="password" placeholder="Password" required>
-      <label data-i18n="pin">PIN</label>
-      <input id="loginPin" type="password" inputmode="numeric" placeholder="PIN">
-      <button id="loginBtn" class="primary full" data-i18n="login">લોગિન</button>
-      <p class="warning" data-i18n="demoWarning">આ ટેસ્ટ વર્ઝન છે. વાસ્તવિક ઉપયોગ પહેલાં સુરક્ષિત Firebase Login જરૂરી છે.</p>
-    </section>
+    
+<section id="loginView" class="panel login-panel">
+  <h1 data-i18n="welcome">My Dairy માં આપનું સ્વાગત છે</h1>
+
+  <p class="muted">Firebase Login થી શરૂઆત કરો</p>
+
+  <label>Email Address</label>
+  <input
+    id="loginEmail"
+    type="email"
+    placeholder="તમારું Email"
+    autocomplete="username"
+    required
+  >
+
+  <label>Password</label>
+  <input
+    id="loginPin"
+    type="password"
+    placeholder="Password"
+    autocomplete="current-password"
+    required
+  >
+
+  <button id="loginBtn" class="primary full" data-i18n="login">
+    લોગિન
+  </button>
+
+  <p class="warning">
+    સુરક્ષિત Firebase Login ચાલુ છે.
+  </p>
+</section> 
 
     <section id="appView" class="hidden">
       <nav class="tabs">
