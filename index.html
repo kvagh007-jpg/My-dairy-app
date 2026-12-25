@@ -107,19 +107,18 @@
       </section>
     </section>
   </main>
-  <footer>My Dairy · Starter build</footer>
   
-  getAuth,<script type="module">
+<script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+
   import {
     getFirestore,
     collection,
@@ -143,21 +142,35 @@ import {
   };
 
   const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
+  const auth = getAuth(app);
   const db = getFirestore(app);
-    const auth = getAuth(app);
 
-window.firebaseAuth = auth;
-window.authFns = {
-  signInWithEmailAndPassword,
-  signOut
-};
+  window.firebaseAuth = auth;
 
-  // app.js mathi Firestore vaparva mate
+  window.authFns = {
+    signInWithEmailAndPassword,
+    signOut
+  };
+
   window.firebaseDB = db;
-  window.firestoreFns = { collection, doc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot };
+
+  window.firestoreFns = {
+    collection,
+    doc,
+    getDocs,
+    addDoc,
+    setDoc,
+    updateDoc,
+    deleteDoc,
+    onSnapshot
+  };
+
   console.log("Firebase & Firestore connected!");
 </script>
-  <script src="./app.js"></script>
+
+<script src="./app.js"></script>
+</body>
+</html>
+
 </body>
 </html>
