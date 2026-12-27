@@ -208,12 +208,30 @@ function esc(s){
 }
 
 // Firestore Real-Time Sync ane joono data safe rakhi ne sync karvu
+function updateSyncStatus(){
+  const status = $("syncStatus");
+
+  if(navigator.onLine && firebaseReady){
+    status.textContent = "🟢 Online – Sync ચાલુ";
+    status.style.background = "#d1fae5";
+    status.style.color = "#065f46";
+  }else{
+    status.textContent = "🟠 Offline – ફોનમાં સેવ";
+    status.style.background = "#fef3c7";
+    status.style.color = "#92400e";
+  }
+}
+
+window.addEventListener("online", updateSyncStatus);
+window.addEventListener("offline", updateSyncStatus);
 function initFirestoreSync(){
+  
   if(!window.firebaseDB || !window.firestoreFns){
     setTimeout(initFirestoreSync, 400);
     return;
   }
   firebaseReady = true;
+  updateSyncStatus();
   const { collection, onSnapshot, doc, setDoc } = window.firestoreFns;
   const db = window.firebaseDB;
 
