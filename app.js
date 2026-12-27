@@ -28,6 +28,7 @@ function applyLang(){
 }
 
 async function login(){
+  console.log("LOGIN FUNCTION STARTED");
   alert("Login button working!");
   const email=$("loginEmail").value.trim();
   const password=$("loginPin").value;
