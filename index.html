@@ -117,7 +117,7 @@
           <p class="muted">તારીખ પસંદ કરીને તે દિવસની તમામ એન્ટ્રી જુઓ.</p>
 
           <label>ડિલિવરીની તારીખ પસંદ કરો</label>
-          <input id="historyDate" type="date">
+          onchange="document.getElementById('entryDate').value=this.value; renderEntryHistory()"
 
           <div id="entryHistory" class="history-list">
             <p class="muted">એન્ટ્રી લોડ થઈ રહી છે...</p>
