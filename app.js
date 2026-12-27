@@ -298,7 +298,7 @@ function renderEntryHistory(){
   const container = $("entryHistory");
   if(!container || !user) return;
 
-  const selectedDate = $("entryDate").value || today;
+  const selectedDate = $("historyDate")?.value || $("entryDate").value || today;
 
   const dayEntries = entries.filter(e=>
     e.date===selectedDate &&
