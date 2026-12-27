@@ -10,43 +10,37 @@
 </head>
 <body>
   <header class="topbar">
-    <div><div class="brand">🥛 My Dairy</div><div class="sub" id="roleLine">દૂધ વ્યવસ્થાપન</div></div>
-    <div class="top-actions"><button id="langBtn" class="ghost">English</button><button id="logoutBtn" class="ghost hidden">Logout</button></div>
+    <div>
+      <div class="brand">🥛 My Dairy</div>
+      <div class="sub" id="roleLine">દૂધ વ્યવસ્થાપન</div>
+    </div>
+    <div class="top-actions">
+      <button id="langBtn" class="ghost">English</button>
+      <button id="logoutBtn" class="ghost hidden">Logout</button>
+    </div>
   </header>
 
   <main>
-    
-<section id="loginView" class="panel login-panel">
-  <h1 data-i18n="welcome">My Dairy માં આપનું સ્વાગત છે</h1>
+    <section id="loginView" class="panel login-panel">
+      <h1 data-i18n="welcome">My Dairy માં આપનું સ્વાગત છે</h1>
+      <p class="muted">Firebase Login થી શરૂઆત કરો</p>
 
-  <p class="muted">Firebase Login થી શરૂઆત કરો</p>
+      <label>Email Address</label>
+      <input id="loginEmail" type="email"
+        placeholder="તમારું Email"
+        autocomplete="username" required>
 
-  <label>Email Address</label>
-  <input
-    id="loginEmail"
-    type="email"
-    placeholder="તમારું Email"
-    autocomplete="username"
-    required
-  >
+      <label>Password</label>
+      <input id="loginPin" type="password"
+        placeholder="Password"
+        autocomplete="current-password" required>
 
-  <label>Password</label>
-  <input
-    id="loginPin"
-    type="password"
-    placeholder="Password"
-    autocomplete="current-password"
-    required
-  >
+      <button id="loginBtn" class="primary full" data-i18n="login">
+        લોગિન
+      </button>
 
-  <button id="loginBtn" class="primary full" data-i18n="login">
-    લોગિન
-  </button>
-
-  <p class="warning">
-    સુરક્ષિત Firebase Login ચાલુ છે.
-  </p>
-</section> 
+      <p class="warning">સુરક્ષિત Firebase Login ચાલુ છે.</p>
+    </section>
 
     <section id="appView" class="hidden">
       <nav class="tabs">
@@ -57,120 +51,198 @@
       </nav>
 
       <section id="dashboard" class="tabpage">
-        <div class="page-head"><div><h1 data-i18n="todaySummary">આજનો હિસાબ</h1><p class="muted" id="todayLabel"></p></div><span class="pill" id="syncStatus">Offline data</span></div>
-        <div class="stats">
-          <article class="stat"><span data-i18n="cowMilk">ગાયનું દૂધ</span><strong id="cowTotal">0.0 L</strong></article>
-          <article class="stat"><span data-i18n="buffaloMilk">ભેંસનું દૂધ</span><strong id="buffaloTotal">0.0 L</strong></article>
-          <article class="stat"><span data-i18n="totalCustomers">ગ્રાહકો</span><strong id="customerTotal">0</strong></article>
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="todaySummary">આજનો હિસાબ</h1>
+            <p class="muted" id="todayLabel"></p>
+          </div>
+          <span class="pill" id="syncStatus">Offline data</span>
         </div>
-        <div class="panel"><h2 data-i18n="todayDeliveries">આજની ડિલિવરી</h2><div id="todayList" class="list"></div></div>
+
+        <div class="stats">
+          <article class="stat">
+            <span data-i18n="cowMilk">ગાયનું દૂધ</span>
+            <strong id="cowTotal">0.0 L</strong>
+          </article>
+          <article class="stat">
+            <span data-i18n="buffaloMilk">ભેંસનું દૂધ</span>
+            <strong id="buffaloTotal">0.0 L</strong>
+          </article>
+          <article class="stat">
+            <span data-i18n="totalCustomers">ગ્રાહકો</span>
+            <strong id="customerTotal">0</strong>
+          </article>
+        </div>
+
+        <div class="panel">
+          <h2 data-i18n="todayDeliveries">આજની ડિલિવરી</h2>
+          <div id="todayList" class="list"></div>
+        </div>
       </section>
 
       <section id="entry" class="tabpage hidden">
         <div class="panel">
           <h1 data-i18n="addDelivery">ડિલિવરી એન્ટ્રી ઉમેરો</h1>
-          <label data-i18n="date">તારીખ</label><input id="entryDate" type="date">
-          <label data-i18n="customer">ગ્રાહક</label><select id="entryCustomer"></select>
+
+          <label data-i18n="date">તારીખ</label>
+          <input id="entryDate" type="date">
+
+          <label data-i18n="customer">ગ્રાહક</label>
+          <select id="entryCustomer"></select>
+
           <div class="two">
-            <div><label data-i18n="cowLitres">ગાય (લિટર)</label><input id="cowQty" type="number" min="0" step="0.25" value="0"></div>
-            <div><label data-i18n="buffaloLitres">ભેંસ (લિટર)</label><input id="buffaloQty" type="number" min="0" step="0.25" value="0"></div>
+            <div>
+              <label data-i18n="cowLitres">ગાય (લિટર)</label>
+              <input id="cowQty" type="number"
+                min="0" step="0.25" value="0">
+            </div>
+            <div>
+              <label data-i18n="buffaloLitres">ભેંસ (લિટર)</label>
+              <input id="buffaloQty" type="number"
+                min="0" step="0.25" value="0">
+            </div>
           </div>
-          <label data-i18n="notes">નોંધ</label><input id="entryNotes" type="text" placeholder="Optional">
-          <button id="saveEntryBtn" class="primary full" data-i18n="saveEntry">એન્ટ્રી સેવ કરો</button>
+
+          <label data-i18n="notes">નોંધ</label>
+          <input id="entryNotes" type="text" placeholder="Optional">
+
+          <button id="saveEntryBtn" class="primary full" data-i18n="saveEntry">
+            એન્ટ્રી સેવ કરો
+          </button>
+        </div>
+
+        <!-- Daily delivery history -->
+        <div class="panel history-panel">
+          <h2>📋 દૈનિક ડિલિવરી હિસ્ટ્રી</h2>
+          <p class="muted">તારીખ પસંદ કરીને તે દિવસની તમામ એન્ટ્રી જુઓ.</p>
+
+          <label>ડિલિવરીની તારીખ પસંદ કરો</label>
+          <input id="historyDate" type="date">
+
+          <div id="entryHistory" class="history-list">
+            <p class="muted">એન્ટ્રી લોડ થઈ રહી છે...</p>
+          </div>
         </div>
       </section>
 
       <section id="customers" class="tabpage hidden">
-        <div class="page-head"><h1 data-i18n="customers">ગ્રાહકો</h1><button id="addCustomerToggle" class="primary admin-only" data-i18n="addCustomer">+ ગ્રાહક ઉમેરો</button></div>
+        <div class="page-head">
+          <h1 data-i18n="customers">ગ્રાહકો</h1>
+          <button id="addCustomerToggle" class="primary admin-only" data-i18n="addCustomer">
+            + ગ્રાહક ઉમેરો
+          </button>
+        </div>
+
         <div id="customerForm" class="panel hidden admin-only">
           <h2 data-i18n="newCustomer">નવો ગ્રાહક</h2>
-          <label data-i18n="customerName">નામ</label><input id="custName">
-          <label data-i18n="phone">મોબાઇલ નંબર</label><input id="custPhone" inputmode="tel">
+
+          <label data-i18n="customerName">નામ</label>
+          <input id="custName">
+
+          <label data-i18n="phone">મોબાઇલ નંબર</label>
+          <input id="custPhone" inputmode="tel">
+
           <div class="two">
-            <div><label data-i18n="cowRate">ગાયનો ભાવ / લિટર</label><input id="cowRate" type="number" min="0" value="0"></div>
-            <div><label data-i18n="buffaloRate">ભેંસનો ભાવ / લિટર</label><input id="buffaloRate" type="number" min="0" value="0"></div>
+            <div>
+              <label data-i18n="cowRate">ગાયનો ભાવ / લિટર</label>
+              <input id="cowRate" type="number" min="0" value="0">
+            </div>
+            <div>
+              <label data-i18n="buffaloRate">ભેંસનો ભાવ / લિટર</label>
+              <input id="buffaloRate" type="number" min="0" value="0">
+            </div>
           </div>
+
           <label data-i18n="assignTo">કર્મચારીને ફાળવો</label>
-          <select id="assignedTo"><option value="">Unassigned</option><option value="emp1">Employee 1</option><option value="emp2">Employee 2</option></select>
-          <div class="two"><button id="saveCustomerBtn" class="primary" data-i18n="save">સેવ</button><button id="cancelCustomerBtn" class="secondary" data-i18n="cancel">રદ કરો</button></div>
+          <select id="assignedTo">
+            <option value="">Unassigned</option>
+            <option value="emp1">Employee 1</option>
+            <option value="emp2">Employee 2</option>
+          </select>
+
+          <div class="two">
+            <button id="saveCustomerBtn" class="primary" data-i18n="save">સેવ</button>
+            <button id="cancelCustomerBtn" class="secondary" data-i18n="cancel">રદ કરો</button>
+          </div>
         </div>
+
         <div id="customerList" class="list"></div>
       </section>
 
       <section id="billing" class="tabpage hidden">
         <div class="panel">
           <h1 data-i18n="monthlyBilling">માસિક બિલ</h1>
-          <label data-i18n="month">મહિનો</label><input id="billMonth" type="month">
-          <button id="makeBillBtn" class="primary full" data-i18n="calculate">હિસાબ જુઓ</button>
+          <label data-i18n="month">મહિનો</label>
+          <input id="billMonth" type="month">
+          <button id="makeBillBtn" class="primary full" data-i18n="calculate">
+            હિસાબ જુઓ
+          </button>
         </div>
         <div id="billResults" class="list"></div>
       </section>
     </section>
   </main>
-  
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-  import {
-    getAuth,
-    signInWithEmailAndPassword,
-    signOut
-  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-  import {
-    getFirestore,
-    collection,
-    doc,
-    getDocs,
-    addDoc,
-    setDoc,
-    updateDoc,
-    deleteDoc,
-    onSnapshot
-  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyABgh9b8oBKMy9FAcNA60ptPoYn9EJlSBI",
-    authDomain: "my-dairy-bbc1b.firebaseapp.com",
-    projectId: "my-dairy-bbc1b",
-    storageBucket: "my-dairy-bbc1b.firebasestorage.app",
-    messagingSenderId: "161804411217",
-    appId: "1:161804411217:web:ec88e14cae19f0662e7370",
-    measurementId: "G-WTBN9NNEV6"
-  };
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDocs,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
+    const firebaseConfig = {
+      apiKey: "AIzaSyABgh9b8oBKMy9FAcNA60ptPoYn9EJlSBI",
+      authDomain: "my-dairy-bbc1b.firebaseapp.com",
+      projectId: "my-dairy-bbc1b",
+      storageBucket: "my-dairy-bbc1b.firebasestorage.app",
+      messagingSenderId: "161804411217",
+      appId: "1:161804411217:web:ec88e14cae19f0662e7370",
+      measurementId: "G-WTBN9NNEV6"
+    };
 
-  window.firebaseAuth = auth;
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-  window.authFns = {
-    signInWithEmailAndPassword,
-    signOut
-  };
+    window.firebaseAuth = auth;
 
-  window.firebaseDB = db;
+    window.authFns = {
+      signInWithEmailAndPassword,
+      signOut
+    };
 
-  window.firestoreFns = {
-    collection,
-    doc,
-    getDocs,
-    addDoc,
-    setDoc,
-    updateDoc,
-    deleteDoc,
-    onSnapshot
-  };
+    window.firebaseDB = db;
 
-  console.log("Firebase & Firestore connected!");
-</script>
+    window.firestoreFns = {
+      collection,
+      doc,
+      getDocs,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot
+    };
 
-<script src="./app.js"></script>
-</body>
-</html>
+    console.log("Firebase & Firestore connected!");
+  </script>
 
+  <script src="./app.js"></script>
 </body>
 </html>
