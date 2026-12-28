@@ -54,6 +54,7 @@ const translations = {
     total:"કુલ",
     employee:"કર્મચારી",
     admin:"એડમિન"
+    billingSearch:"કસ્ટમર શોધો",
   },
   en:{
     billingSearch:"Search Customer",
