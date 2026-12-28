@@ -13,6 +13,7 @@ const today = getLocalDate();
 
 const translations = {
   gu:{
+    billingSearch:"કસ્ટમર શોધો",
     welcome:"My Dairy માં આપનું સ્વાગત છે",
     login:"લોગિન",
     dashboard:"ડેશબોર્ડ",
@@ -55,6 +56,7 @@ const translations = {
     admin:"એડમિન"
   },
   en:{
+    billingSearch:"Search Customer",
     welcome:"Welcome to My Dairy",
     login:"Login",
     dashboard:"Dashboard",
@@ -566,28 +568,50 @@ async function saveCustomer(){
 
 function makeBill(){
   const month = $("billMonth").value;
-  if(!month) return;
+  const search = $("billCustomerSearch").value
+    .trim()
+    .toLowerCase();
+
+  if(!month){
+    alert("મહિનો પસંદ કરો");
+    return;
+  }
 
   const rows = customers.map(c=>{
     const es = entries.filter(e=>
-      e.customerId===c.id && e.date.startsWith(month)
+      e.customerId===c.id &&
+      e.date.startsWith(month)
     );
 
-    const cow = es.reduce((s,e)=>s+Number(e.cow||0),0);
-    const buff = es.reduce((s,e)=>s+Number(e.buffalo||0),0);
+    const cow = es.reduce(
+      (s,e)=>s+Number(e.cow||0),0
+    );
+
+    const buff = es.reduce(
+      (s,e)=>s+Number(e.buffalo||0),0
+    );
 
     const amount =
       cow*Number(c.cowRate||0) +
       buff*Number(c.buffaloRate||0);
 
     return {c,cow,buff,amount};
-  }).filter(x=>x.cow||x.buff);
+  }).filter(x=>{
+    const matches =
+      x.c.name.toLowerCase().includes(search) ||
+      String(x.c.phone||"").includes(search);
+
+    return matches && (x.cow || x.buff);
+  });
 
   $("billResults").innerHTML = rows.length
     ? rows.map(x=>`
       <div class="item">
         <div>
           <strong>${esc(x.c.name)}</strong>
+          <small>
+            મોબાઇલ: ${esc(x.c.phone||"-")}
+          </small>
           <small>
             Cow ${x.cow.toFixed(2)} L ·
             Buffalo ${x.buff.toFixed(2)} L
@@ -596,7 +620,9 @@ function makeBill(){
         <strong>₹${x.amount.toFixed(2)}</strong>
       </div>
     `).join("")
-    : `<div class="panel muted">No billing data for this month</div>`;
+    : `<div class="panel muted">
+        આ મહિના માટે કોઈ બિલ મળ્યું નથી.
+      </div>`;
 }
 
 function updateSyncStatus(){
@@ -684,6 +710,10 @@ $("cancelCustomerBtn").onclick = ()=>
   $("customerForm").classList.add("hidden");
 
 $("makeBillBtn").onclick = makeBill;
+$("billCustomerSearch").addEventListener(
+  "input",
+  makeBill
+);
 
 $("entryDate").addEventListener("change",renderEntryHistory);
 
